@@ -1,0 +1,35 @@
+{
+  "name": "@cloudpayments/cloudpayments-sdk",
+  "version": "1.0.0",
+  "description": "CloudPayments TypeScript SDK - payment processing for Node.js",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --out-dir dist",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "prettier --check .",
+    "lint:fix": "prettier --write .",
+    "typecheck": "tsserver --project tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "prettier": "^3.2.0",
+    "typescript": "^5.2.0",
+    "tsup": "^8.0.0",
+    "vitest": "^1.1.0"
+  },
+  "engines": {
+    "node": ">=18.0"
+  }
+}
