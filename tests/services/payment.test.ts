@@ -1,24 +1,24 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import { CloudPaymentsClient } from "../../src/client";
-import { PaymentService } from "../../src/services/payment";
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { CloudPaymentsClient } from '../../src/client';
+import { PaymentService } from '../../src/services/payment';
 
 const model = {
   TransactionId: 42,
-  Amount: "1000",
-  Currency: "RUB",
-  Status: "Completed",
+  Amount: '1000',
+  Currency: 'RUB',
+  Status: 'Completed',
   StatusCode: 1,
-  InvoiceId: "inv-123",
+  InvoiceId: 'inv-123',
 };
 
-describe("PaymentService", () => {
+describe('PaymentService', () => {
   let cli: CloudPaymentsClient;
   let svc: PaymentService;
   let fn: any;
 
   beforeEach(() => {
     vi.restoreAllMocks();
-    cli = new CloudPaymentsClient({ publicId: "pk", apiKey: "sk" });
+    cli = new CloudPaymentsClient({ publicId: 'pk', apiKey: 'sk' });
     svc = new PaymentService(cli);
     fn = vi.fn();
     globalThis.fetch = fn;
@@ -37,116 +37,109 @@ describe("PaymentService", () => {
     });
   }
 
-  it("chargeCard calls /payments/cards/charge", async () => {
+  it('chargeCard calls /payments/cards/charge', async () => {
     ok();
     await svc.chargeCard({
-      publicTerminalId: "pk",
+      publicTerminalId: 'pk',
       amount: 1000,
-      currency: "RUB",
-      cryptogram: "abc",
+      currency: 'RUB',
+      cryptogram: 'abc',
     });
-    expect(fn.mock.calls[0][0]).toBe("https://api.cloudpayments.ru/payments/cards/charge");
+    expect(fn.mock.calls[0][0]).toBe('https://api.cloudpayments.ru/payments/cards/charge');
   });
 
-  it("cardAuth calls /payments/cards/auth", async () => {
+  it('cardAuth calls /payments/cards/auth', async () => {
     ok();
     await svc.cardAuth({
-      publicTerminalId: "pk",
+      publicTerminalId: 'pk',
       amount: 1000,
-      currency: "RUB",
-      cryptogram: "abc",
+      currency: 'RUB',
+      cryptogram: 'abc',
     });
-    expect(fn.mock.calls[0][0]).toBe("https://api.cloudpayments.ru/payments/cards/auth");
+    expect(fn.mock.calls[0][0]).toBe('https://api.cloudpayments.ru/payments/cards/auth');
   });
 
-  it("post3ds calls /payments/cards/post3ds", async () => {
+  it('post3ds calls /payments/cards/post3ds', async () => {
     ok();
-    await svc.post3ds({ PaymentId: "pay", Result: 1 });
-    expect(fn.mock.calls[0][0]).toBe("https://api.cloudpayments.ru/payments/cards/post3ds");
+    await svc.post3ds({ PaymentId: 'pay', Result: 1 });
+    expect(fn.mock.calls[0][0]).toBe('https://api.cloudpayments.ru/payments/cards/post3ds');
   });
 
-  it("chargeToken calls /payments/tokens/charge", async () => {
+  it('chargeToken calls /payments/tokens/charge', async () => {
     ok();
     await svc.chargeToken({
-      publicTerminalId: "pk",
+      publicTerminalId: 'pk',
       amount: 100,
       cardHolderVerifyCard: true,
-      currency: "RUB",
-      paymentId: "pay_id",
+      currency: 'RUB',
+      paymentId: 'pay_id',
     });
-    expect(fn.mock.calls[0][0])
-      .toBe("https://api.cloudpayments.ru/payments/tokens/charge");
+    expect(fn.mock.calls[0][0]).toBe('https://api.cloudpayments.ru/payments/tokens/charge');
   });
 
-  it("authToken calls /payments/tokens/auth", async () => {
+  it('authToken calls /payments/tokens/auth', async () => {
     ok();
     await svc.authToken({
-      publicTerminalId: "pk",
+      publicTerminalId: 'pk',
       amount: 100,
       cardHolderVerifyCard: true,
-      currency: "RUB",
-      paymentId: "pay",
+      currency: 'RUB',
+      paymentId: 'pay',
     });
-    expect(fn.mock.calls[0][0])
-      .toBe("https://api.cloudpayments.ru/payments/tokens/auth");
+    expect(fn.mock.calls[0][0]).toBe('https://api.cloudpayments.ru/payments/tokens/auth');
   });
 
-  it("confirm calls /payments/confirm", async () => {
+  it('confirm calls /payments/confirm', async () => {
     ok();
     await svc.confirm({ TransactionId: 1 });
-    expect(fn.mock.calls[0][0]).toBe("https://api.cloudpayments.ru/payments/confirm");
+    expect(fn.mock.calls[0][0]).toBe('https://api.cloudpayments.ru/payments/confirm');
   });
 
-  it("voidAuth calls /payments/void", async () => {
+  it('voidAuth calls /payments/void', async () => {
     ok();
     await svc.voidAuth({ TransactionId: 1 });
-    expect(fn.mock.calls[0][0]).toBe("https://api.cloudpayments.ru/payments/void");
+    expect(fn.mock.calls[0][0]).toBe('https://api.cloudpayments.ru/payments/void');
   });
 
-  it("refund calls /payments/refund", async () => {
+  it('refund calls /payments/refund', async () => {
     ok();
     await svc.refund({ TransactionId: 1 });
-    expect(fn.mock.calls[0][0]).toBe("https://api.cloudpayments.ru/payments/refund");
+    expect(fn.mock.calls[0][0]).toBe('https://api.cloudpayments.ru/payments/refund');
   });
 
-  it("getTransaction calls /payments/get", async () => {
+  it('getTransaction calls /payments/get', async () => {
     ok();
     await svc.getTransaction({ TransactionId: 42 });
-    expect(fn.mock.calls[0][0])
-      .toBe("https://api.cloudpayments.ru/payments/get");
+    expect(fn.mock.calls[0][0]).toBe('https://api.cloudpayments.ru/payments/get');
   });
 
-  it("findPayment calls /payments/find", async () => {
+  it('findPayment calls /payments/find', async () => {
     ok();
-    await svc.findPayment({ InvoiceId: "inv-1" });
-    expect(fn.mock.calls[0][0])
-      .toBe("https://api.cloudpayments.ru/payments/find");
+    await svc.findPayment({ InvoiceId: 'inv-1' });
+    expect(fn.mock.calls[0][0]).toBe('https://api.cloudpayments.ru/payments/find');
   });
 
-  it("listTransactions calls /payments/list", async () => {
+  it('listTransactions calls /payments/list', async () => {
     ok();
-    await svc.listTransactions({ From: "2024-01-01", To: "2024-01-31" });
-    expect(fn.mock.calls[0][0])
-      .toBe("https://api.cloudpayments.ru/payments/list");
+    await svc.listTransactions({ From: '2024-01-01', To: '2024-01-31' });
+    expect(fn.mock.calls[0][0]).toBe('https://api.cloudpayments.ru/payments/list');
   });
 
-  it("listTransactionsV2 calls /v2/payments/list", async () => {
+  it('listTransactionsV2 calls /v2/payments/list', async () => {
     ok();
-    await svc.listTransactionsV2({ From: "x", To: "x", Limit: 10, Offset: 0 });
-    expect(fn.mock.calls[0][0])
-      .toBe("https://api.cloudpayments.ru/v2/payments/list");
+    await svc.listTransactionsV2({ From: 'x', To: 'x', Limit: 10, Offset: 0 });
+    expect(fn.mock.calls[0][0]).toBe('https://api.cloudpayments.ru/v2/payments/list');
   });
 
-  it("getPaymentId calls /payments/getpaymentid", async () => {
+  it('getPaymentId calls /payments/getpaymentid', async () => {
     ok();
-    await svc.getPaymentId({ Data: "cryptogram" });
-    expect(fn.mock.calls[0][0])
-      .toBe("https://api.cloudpayments.ru/payments/getpaymentid");
+    await svc.getPaymentId({ Data: 'cryptogram' });
+    expect(fn.mock.calls[0][0]).toBe('https://api.cloudpayments.ru/payments/getpaymentid');
   });
 
-  it("check calls /payments/check", async () => {
+  it('check calls /payments/check', async () => {
     ok();
-    await svc.check({ PublicTerminalId: "pk", Data: "data" });
-    expect(fn.mock.calls[0][0]).toBe("https://api.cloudpayments.ru/payments/check");
+    await svc.check({ PublicTerminalId: 'pk', Data: 'data' });
+    expect(fn.mock.calls[0][0]).toBe('https://api.cloudpayments.ru/payments/check');
   });
 });

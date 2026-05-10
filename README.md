@@ -67,54 +67,59 @@ async function processPayment() {
 ## API Reference
 
 ### 💳 Payments Service (`api.payments`)
+
 Handles all card-related operations, including single/dual stage and tokenization.
 
-| Method | Endpoint Path | Description |
-| :--- | :--- | :--- |
-| `chargeCard()` | `/payments/cards/charge` | One-step payment (Single) |
-| `cardAuth()` | `/payments/cards/auth` | Two-step authorization (Dual) |
-| `post3ds()` | `/payments/cards/post3ds` | 3D Secure completion |
-| `chargeToken()` | `/payments/tokens/charge` | Payment using a card token |
-  | `authToken()` | `/payments/tokens/auth` | Authorization using a token |
-| `confirm()` | `/payments/confirm` | Confirm authorization (Dual) |
-| `voidAuth()` | `/payments/void` | Cancel an authorized transaction |
-| `refund()` | `/payments/refund` | Refund money to card |
-| `getTransaction()` | `/payments/get` | Retrieve specific transaction details |
-| `findPayment()` | `/payments/find` | Find payment by InvoiceId |
-| `listTransactions()`| `/payments/list` | List transactions (date range) |
+| Method               | Endpoint Path             | Description                           |
+| :------------------- | :------------------------ | :------------------------------------ |
+| `chargeCard()`       | `/payments/cards/charge`  | One-step payment (Single)             |
+| `cardAuth()`         | `/payments/cards/auth`    | Two-step authorization (Dual)         |
+| `post3ds()`          | `/payments/cards/post3ds` | 3D Secure completion                  |
+| `chargeToken()`      | `/payments/tokens/charge` | Payment using a card token            |
+| `authToken()`        | `/payments/tokens/auth`   | Authorization using a token           |
+| `confirm()`          | `/payments/confirm`       | Confirm authorization (Dual)          |
+| `voidAuth()`         | `/payments/void`          | Cancel an authorized transaction      |
+| `refund()`           | `/payments/refund`        | Refund money to card                  |
+| `getTransaction()`   | `/payments/get`           | Retrieve specific transaction details |
+| `findPayment()`      | `/payments/find`          | Find payment by InvoiceId             |
+| `listTransactions()` | `/payments/list`          | List transactions (date range)        |
 
 ### 🔄 Subscriptions Service (`api.subscriptions`)
+
 Man-age recurring payments and subscription lifec_ycles.
 
-| Method | Endpoint Path | Description |
-| :--- | :--- | ---|
-| `create()` | `/subscriptions/create` | Create a new recurring plan |
-| `get()` | `/subscriptions/get` | Get individual subscription info |
-| `search()` | `/subscriptions/find` | Search subscriptions by AccountId |
-| `update()` | `/subscriptions/update` | Modify active subscription |
-| `cancel()` | `/subscriptions/cancel` | Terminate a subscription |
+| Method     | Endpoint Path           | Description                       |
+| :--------- | :---------------------- | --------------------------------- |
+| `create()` | `/subscriptions/create` | Create a new recurring plan       |
+| `get()`    | `/subscriptions/get`    | Get individual subscription info  |
+| `search()` | `/subscriptions/find`   | Search subscriptions by AccountId |
+| `update()` | `/subscriptions/update` | Modify active subscription        |
+| `cancel()` | `/subscriptions/cancel` | Terminate a subscription          |
 
 ### 📦 Orders Service (`api.orders`)
+
 Manage invoice creation and lifecycle for email-based payments.
 
-| Method | Endpoint Path | Description |
-| :--- | :--- | ---|
+| Method            | Endpoint Path    | Description                      |
+| :---------------- | :--------------- | -------------------------------- |
 | `createInvoice()` | `/orders/create` | Create invoice to send via email |
-| `cancelInvoice()` | `/orders/cancel` | Cancel a pending invoice |
+| `cancelInvoice()` | `/orders/cancel` | Cancel a pending invoice         |
 
 ### 📱 Modern Payment Methods
+
 High-level services for modern, one-click mobile payment methods.
 
-| Method | Service | Path | Feature |
-| :--- | :--- | :--- | :--- |
-| `getLink()` | `api.tpay` | `/payments/qr/tinkoffpay/link` | Tinkoff Pay Link |
-| `getQR()` | `api.tpay` | `/payments/qr/tinkoffpay/image` | Tinkoff Pay QR |
-| `getLink()` | `api.sbp` | `/payments/qr/sbp/link` | SBP Payment Link |
-| `getQR()` | `api.sbp` | `/payments/qr/sbp/image` | SBP QR Code |
-| `getLink()` | `api.sberpay`| `/payments/qr/sberpay/link` | SberPay Link |
-| `pay()` | `api.dolyami`| `/payments/altpay/pay` | Dolyami Installments |
+| Method      | Service       | Path                            | Feature              |
+| :---------- | :------------ | :------------------------------ | :------------------- |
+| `getLink()` | `api.tpay`    | `/payments/qr/tinkoffpay/link`  | Tinkoff Pay Link     |
+| `getQR()`   | `api.tpay`    | `/payments/qr/tinkoffpay/image` | Tinkoff Pay QR       |
+| `getLink()` | `api.sbp`     | `/payments/qr/sbp/link`         | SBP Payment Link     |
+| `getQR()`   | `api.sbp`     | `/payments/qr/sbp/image`        | SBP QR Code          |
+| `getLink()` | `api.sberpay` | `/payments/qr/sberpay/link`     | SberPay Link         |
+| `pay()`     | `api.dolyami` | `/payments/altpay/pay`          | Dolyami Installments |
 
 ### 🛠️ Utilities & Admin
+
 - **`api.notifications`**: Manage webhook settings (`view()`, `update()`).
 - **`api.chargebacks`**: List chargeback history (`list()`).
 - **`api.escrow`**: Safe deal information retrieval (`getInfo()`).
@@ -146,6 +151,7 @@ try {
 ## Development
 
 ### Running Tests
+
 The SDK is tested using **Vitest**. To run the test suite:
 
 ```bash
@@ -153,6 +159,7 @@ npm test
 ```
 
 ### Building for Distribution
+
 To generate production-ready, bundled ES modules with type declarations:
 
 ```bash
@@ -160,4 +167,5 @@ npm run build
 ```
 
 ## License
+
 [MIT](LICENSE)

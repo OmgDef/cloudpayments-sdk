@@ -1,5 +1,5 @@
-import { vi } from "vitest";
-import { CloudPaymentsClient } from "../../src/client";
+import { vi } from 'vitest';
+import { CloudPaymentsClient } from '../../src/client';
 
 export interface MockResponse {
   ok: boolean;
@@ -16,7 +16,7 @@ export function mockFetch(
     return {
       ok: data.Success !== false,
       status: data.Success === false ? 500 : 200,
-      statusText: "OK",
+      statusText: 'OK',
       headers: new Map(),
       json: async () => data as Record<string, unknown>,
     };
@@ -25,14 +25,14 @@ export function mockFetch(
 
 export function mockFetchError(
   status = 400,
-  message = "Mock error",
+  message = 'Mock error',
   code: number | null = null,
 ): ReturnType<typeof fetch> {
   return vi.fn().mockImplementation(async () => {
     return {
       ok: false,
       status,
-      statusText: "Mock Error",
+      statusText: 'Mock Error',
       headers: new Map(),
       json: async () => ({ Success: false, Message: message, ErrorCode: code }),
     };
@@ -40,12 +40,12 @@ export function mockFetchError(
 }
 
 export function createMockClient(
-  publicId = "test_api_123456",
-  apiKey = "test_api_00000000000000000000002",
+  publicId = 'test_api_123456',
+  apiKey = 'test_api_00000000000000000000002',
   mockFn = mockFetch(),
 ): CloudPaymentsClient {
   const originalFetch = globalThis.fetch;
-  vi.stubGlobal("fetch", mockFn);
+  vi.stubGlobal('fetch', mockFn);
 
   const client = new CloudPaymentsClient({ publicId, apiKey });
   return client;

@@ -1,20 +1,22 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import { CloudPaymentsClient } from "../../src/client";
-import { DolyamiService } from "../../src/services/dolyami";
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { CloudPaymentsClient } from '../../src/client';
+import { DolyamiService } from '../../src/services/dolyami';
 
-describe("DolyamiService", () => {
+describe('DolyamiService', () => {
   let cli: CloudPaymentsClient;
   let svc: DolyamiService;
   let fn: any;
 
   beforeEach(() => {
     vi.restoreAllMocks();
-    cli = new CloudPaymentsClient({ publicId: "pk", apiKey: "sk" });
+    cli = new CloudPaymentsClient({ publicId: 'pk', apiKey: 'sk' });
     svc = new DolyamiService(cli);
     fn = vi.fn();
     globalThis.fetch = fn;
   });
-  afterEach(() => { vi.restoreAllMocks(); });
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
 
   function ok() {
     fn.mockResolvedValue({
@@ -22,22 +24,22 @@ describe("DolyamiService", () => {
       status: 200,
       headers: new Map(),
       json: async () => ({
-        Success: true, Model: { PaymentLink: "https://dolyami.link" },
+        Success: true,
+        Model: { PaymentLink: 'https://dolyami.link' },
         Message: null,
       }),
     });
   }
 
-  it("pay calls /payments/altpay/pay", async () => {
+  it('pay calls /payments/altpay/pay', async () => {
     ok();
     await svc.pay({
-      publicTerminalId: "pk",
-      externalId: "ext-1",
+      publicTerminalId: 'pk',
+      externalId: 'ext-1',
       amount: 1000,
-      currency: "RUB",
-      items: [{ id: "i1", name: "Item", count: 1, price: 1000 }],
+      currency: 'RUB',
+      items: [{ id: 'i1', name: 'Item', count: 1, price: 1000 }],
     });
-    expect(fn.mock.calls[0][0])
-      .toBe("https://api.cloudpayments.ru/payments/altpay/pay");
+    expect(fn.mock.calls[0][0]).toBe('https://api.cloudpayments.ru/payments/altpay/pay');
   });
 });

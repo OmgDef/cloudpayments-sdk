@@ -1,23 +1,23 @@
-import { CloudPaymentsClient } from "./client";
-import type { ClientConfig } from "./types";
-import { PaymentService } from "./services/payment";
-import { SubscriptionsService } from "./services/subscriptions";
-import { OrdersService } from "./services/orders";
-import { NotificationsService } from "./services/notifications";
-import { TPayService } from "./services/tpay";
-import { SbpService } from "./services/sbp";
-import { SberPayService } from "./services/sberpay";
-import { DolyamiService } from "./services/dolyami";
-import { ChargebacksService } from "./services/chargebacks";
-import { EscrowService } from "./services/escrow";
-import type { PaymentModel, RefundModel, SubscriptionModel, TestModel } from "./types";
+import { CloudPaymentsClient } from './client';
+import type { ClientConfig } from './types';
+import { PaymentService } from './services/payment';
+import { SubscriptionsService } from './services/subscriptions';
+import { OrdersService } from './services/orders';
+import { NotificationsService } from './services/notifications';
+import { TPayService } from './services/tpay';
+import { SbpService } from './services/sbp';
+import { SberPayService } from './services/sberpay';
+import { DolyamiService } from './services/dolyami';
+import { ChargebacksService } from './services/chargebacks';
+import { EscrowService } from './services/escrow';
+import type { PaymentModel, RefundModel, SubscriptionModel, TestModel } from './types';
 
 export class CloudPayments {
-   private test: {
-      Version: string;
-      Time: string;
-      Timezone: string;
-   };
+  private test: {
+    Version: string;
+    Time: string;
+    Timezone: string;
+  };
 
   private readonly _client: CloudPaymentsClient;
   public readonly payments: PaymentService;
@@ -33,10 +33,10 @@ export class CloudPayments {
 
   constructor(config: ClientConfig) {
     if (!config.publicId) {
-      throw new Error("publicId is required");
+      throw new Error('publicId is required');
     }
     if (!config.apiKey) {
-      throw new Error("apiKey is required");
+      throw new Error('apiKey is required');
     }
 
     this._client = new CloudPaymentsClient(config);
