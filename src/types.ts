@@ -11,19 +11,15 @@ export interface ClientConfig {
 }
 
 /** Base API response wrapper */
-export interface BaseResponse<TModel = unknown> {
+export interface ApiResponse<TModel = unknown> {
   Success: boolean;
   Message: string | null;
   Model?: TModel | null;
   ErrorCode?: number | null;
 }
 
-/** Result wrapper with transaction */
-export type PaymentResult<T = PaymentModel> = {
-  Success: boolean;
-  Message: string | null;
-  Model?: T | null;
-  ErrorCode?: number | null;
+/** Result wrapper with transaction link */
+export type PaymentResult<T = PaymentModel> = ApiResponse<T> & {
   PaymentLink?: string;
 };
 
@@ -36,95 +32,95 @@ export interface ApiErrorResponse {
 
 /** Transaction model */
 export interface PaymentModel {
-  ReasonCode: number;
-  PublicId: string;
-  TerminalUrl: string;
-  TransactionId: number;
-  Amount: number | string;
-  Currency: string;
-  CurrencyCode: number;
-  PaymentAmount: number;
-  PaymentCurrency: string;
-  PaymentCurrencyCode: number;
-  InvoiceId: string;
-  AccountId: string;
-  Email: string;
-  Description: string;
-  JsonData: Record<string, unknown> | string;
-  CreatedDate: string;
-  PayoutDate: string;
-  PayoutAmount: number;
-  CreatedDateIso: string;
-  AuthDate: string;
-  AuthDateIso: string;
-  ConfirmDate: string;
-  ConfirmDateIso: string;
-  AuthCode: string;
-  TestMode: boolean;
-  Rrn: string;
-  OriginalTransactionId: number;
-  FallBackScenarioDeclinedTransactionId: number;
-  IpAddress: string;
-  IpCountry: string;
-  IpCity: string;
-  IpRegion: string;
-  IpDistrict: string;
-  IpLatitude: number;
-  IpLongitude: number;
-  CardFirstSix: string;
-  CardLastFour: string;
-  CardExpDate: string;
-  CardType: string;
-  CardProduct: string;
-  CardCategory: string;
-  EscrowAccumulationId: string;
-  IssuerBankCountry: string;
-  Issuer: string;
-  CardTypeCode: number;
-  Status: string;
-  StatusCode: number;
-  CultureName: string;
-  Reason: string;
-  CardHolderMessage: string;
-  Type: number;
-  Refunded: boolean;
-  Name: string;
-  Token: string;
-  SubscriptionId: string;
-  GatewayName: string;
-  AndroidPay: boolean;
-  WalletType: string;
-  TotalFee: number;
-  VatAboveTotalFee: number;
-  ProcessorAndPartnerFee: number;
-  VatWithinProcessorFee: number;
-  IsLocalOrder: boolean;
-  HideInvoiceId: boolean;
-  Gateway: number;
-  MasterPass: boolean;
-  TransactionIsInProcess: boolean;
+  ReasonCode: number | null;
+  PublicId: string | null;
+  TerminalUrl: string | null;
+  TransactionId: number | null;
+  Amount: number | string | null;
+  Currency: string | null;
+  CurrencyCode: number | null;
+  PaymentAmount: number | null;
+  PaymentCurrency: string | null;
+  PaymentCurrencyCode: number | null;
+  InvoiceId: string | null;
+  AccountId: string | null;
+  Email: string | null;
+  Description: string | null;
+  JsonData: Record<string, unknown> | string | null;
+  CreatedDate: string | null;
+  PayoutDate: string | null;
+  PayoutAmount: number | null;
+  CreatedDateIso: string | null;
+  AuthDate: string | null;
+  AuthDateIso: string | null;
+  ConfirmDate: string | null;
+  ConfirmDateIso: string | null;
+  AuthCode: string | null;
+  TestMode: boolean | null;
+  Rrn: string | null;
+  OriginalTransactionId: number | null;
+  FallBackScenarioDeclinedTransactionId: number | null;
+  IpAddress: string | null;
+  IpCountry: string | null;
+  IpCity: string | null;
+  IpRegion: string | null;
+  IpDistrict: string | null;
+  IpLatitude: number | null;
+  IpLongitude: number | null;
+  CardFirstSix: string | null;
+  CardLastFour: string | null;
+  CardExpDate: string | null;
+  CardType: string | null;
+  CardProduct: string | null;
+  CardCategory: string | null;
+  EscrowAccumulationId: string | null;
+  IssuerBankCountry: string | null;
+  Issuer: string | null;
+  CardTypeCode: number | null;
+  Status: string | null;
+  StatusCode: number | null;
+  CultureName: string | null;
+  Reason: string | null;
+  CardHolderMessage: string | null;
+  Type: number | null;
+  Refunded: boolean | null;
+  Name: string | null;
+  Token: string | null;
+  SubscriptionId: string | null;
+  GatewayName: string | null;
+  AndroidPay: boolean | null;
+  WalletType: string | null;
+  TotalFee: number | null;
+  VatAboveTotalFee: number | null;
+  ProcessorAndPartnerFee: number | null;
+  VatWithinProcessorFee: number | null;
+  IsLocalOrder: boolean | null;
+  HideInvoiceId: boolean | null;
+  Gateway: number | null;
+  MasterPass: boolean | null;
+  TransactionIsInProcess: boolean | null;
 }
 
 /** Refund result model */
 export interface RefundModel {
-  TransactionId: number;
-  PaymentTransactionId: number;
-  Amount: number;
-  DateTime: string;
-  OperationType: number;
-  InvoiceId: string;
-  AccountId: string;
-  Email: string;
-  Data: string;
-  Rrn: string;
+  TransactionId: number | null;
+  PaymentTransactionId: number | null;
+  Amount: number | null;
+  DateTime: string | null;
+  OperationType: number | null;
+  InvoiceId: string | null;
+  AccountId: string | null;
+  Email: string | null;
+  Data: string | null;
+  Rrn: string | null;
   CustomFields: unknown;
 }
 
 /** Test model */
 export interface TestModel {
-  Version: string;
-  Time: string;
-  Timezone: string;
+  Version: string | null;
+  Time: string | null;
+  Timezone: string | null;
 }
 
 /** Receipt item */
@@ -312,7 +308,6 @@ export interface ChargeTokenRequest {
   currencyRate?: string;
   culture?: string;
   description?: string;
-  email?: string | null;
   expirationInterval?: number;
   externalId?: string;
   receiptEmail?: string;
@@ -534,7 +529,11 @@ export interface UpdateNotificationRequest {
   Cancel?: string | null;
 }
 
-/** T-Pay */
+/** T-Pay QR */
+export interface TPayQrRequest {
+  InvoiceId: string;
+}
+
 export interface TPayLinkRequest {
   InvoiceId: string;
   Amount: number;
@@ -596,16 +595,16 @@ export interface DolyamiPayRequest {
 
 /** Chargebacks */
 export interface Chargeback {
-  ChargeBackId: string;
-  TransactionId: number;
-  TerminalUrl: string;
-  Amount: number;
-  Currency: string;
-  Type: string;
-  Operation: string;
-  Card: string;
-  Gateway: string;
-  Date: string;
+  ChargeBackId: string | null;
+  TransactionId: number | null;
+  TerminalUrl: string | null;
+  Amount: number | null;
+  Currency: string | null;
+  Type: string | null;
+  Operation: string | null;
+  Card: string | null;
+  Gateway: string | null;
+  Date: string | null;
 }
 
 export interface ChargebacksRequest {
@@ -620,185 +619,8 @@ export interface EscrowInfoRequest {
 
 export interface EscrowInfo {
   AccumulationId: string;
-  EscrowType: string;
+  EscrowType: string | null;
   Transactions: PaymentModel[];
-}
-
-/** Link result */
-export interface LinkResult {
-  Success: boolean;
-  Message: string | null;
-  Model?: {
-    PaymentLink: string;
-  };
-  ErrorCode?: number | null;
-}
-
-/** QR result */
-export interface QrResult {
-  Success: boolean;
-  Message: string | null;
-  Model?: {
-    QrData: string;
-  };
-  ErrorCode?: number | null;
-}
-
-/** Test result */
-export interface TestResult {
-  Success: boolean;
-  Message: string | null;
-  Model?: TestModel;
-  ErrorCode?: number | null;
-}
-
-/** List result */
-export interface ListResult<T> {
-  Success: boolean;
-  Message: string | null;
-  Model?: T;
-  ErrorCode?: number | null;
-}
-
-/** Notification response bodies */
-export interface CheckNotification {
-  TransactionId: number;
-  Amount: number;
-  Currency: number;
-  PaymentAmount: number;
-  PaymentCurrency: number;
-  DateTime: string;
-  CardId: string;
-  CardFirstSix: string;
-  CardLastFour: string;
-  CardType: string;
-  CardExpDate: string;
-  TestMode: boolean;
-  OperationType: number;
-  InvoiceId: string;
-  AccountId: string;
-  SubscriptionId: string;
-  TokenRecipient: string;
-  Name: string;
-  Email: string;
-  IpAddress: string;
-  IpCountry: string;
-  IpCity: string;
-  IpRegion: string;
-  IpLatitude: number;
-  IpLongitude: number;
-  CardProduct: string;
-  Issuer: string;
-  IssuerBankCountry: string;
-  Description: string;
-  PaymentMethod: string;
-  Data: string;
-}
-
-export interface PayNotification {
-  TransactionId: number;
-  Amount: number;
-  Currency: number;
-  PaymentAmount: number;
-  PaymentCurrency: number;
-  DateTime: string;
-  CardId: string;
-  CardFirstSix: string;
-  CardLastFour: string;
-  CardType: string;
-  CardExpDate: string;
-  TestMode: boolean;
-  OperationType: number;
-  InvoiceId: string;
-  AccountId: string;
-  SubscriptionId: string;
-  TokenRecipient: string;
-  Name: string;
-  Email: string;
-  IpAddress: string;
-  IpCountry: string;
-  IpCity: string;
-  IpRegion: string;
-  IpLatitude: number;
-  IpLongitude: number;
-  CardProduct: string;
-  Issuer: string;
-  IssuerBankCountry: string;
-  Description: string;
-  PaymentMethod: string;
-  Data: string;
-  AuthCode: string;
-  GatewayName: string;
-  Token: string;
-  TotalFee: number;
-  CustomFields: unknown;
-  VatAboveTotalFee: number;
-  ProcessorAndPartnerFee: number;
-  VatWithinProcessorFee: number;
-  Rrn: string;
-}
-
-export interface FailNotification {
-  TransactionId: number;
-  Amount: number;
-  Currency: number;
-  PaymentAmount: number;
-  PaymentCurrency: number;
-  DateTime: string;
-  CardId: string;
-  CardFirstSix: string;
-  CardLastFour: string;
-  CardType: string;
-  CardExpDate: string;
-  TestMode: boolean;
-  OperationType: number;
-  InvoiceId: string;
-  AccountId: string;
-  SubscriptionId: string;
-  TokenRecipient: string;
-  Name: string;
-  Email: string;
-  IpAddress: string;
-  IpCountry: string;
-  IpCity: string;
-  IpRegion: string;
-  IpLatitude: number;
-  IpLongitude: number;
-  CardProduct: string;
-  Issuer: string;
-  IssuerBankCountry: string;
-  Description: string;
-  PaymentMethod: string;
-  Data: string;
-  CustomFields: unknown;
-  Reason: string;
-  ReasonCode: number;
-  Rrn: string;
-}
-
-export interface RefundNotification {
-  TransactionId: number;
-  PaymentTransactionId: number;
-  Amount: number;
-  DateTime: string;
-  OperationType: number;
-  InvoiceId: string;
-  AccountId: string;
-  Email: string;
-  Data: string;
-  Rrn: string;
-  CustomFields: unknown;
-}
-
-export interface CancelNotification {
-  TransactionId: number;
-  Amount: number;
-  DateTime: string;
-  InvoiceId: string;
-  AccountId: string;
-  Email: string;
-  Data: string;
-  Rrn: string;
 }
 
 /** Widget result */
@@ -815,4 +637,181 @@ export interface WidgetError {
   status: 'error';
   code: number;
   message: string;
+}
+
+/** Notification response bodies */
+export interface CheckNotification {
+  TransactionId: number | null;
+  Amount: number | null;
+  Currency: number | null;
+  PaymentAmount: number | null;
+  PaymentCurrency: number | null;
+  DateTime: string | null;
+  CardId: string | null;
+  CardFirstSix: string | null;
+  CardLastFour: string | null;
+  CardType: string | null;
+  CardExpDate: string | null;
+  TestMode: boolean | null;
+  OperationType: number | null;
+  InvoiceId: string | null;
+  AccountId: string | null;
+  SubscriptionId: string | null;
+  TokenRecipient: string | null;
+  Name: string | null;
+  Email: string | null;
+  IpAddress: string | null;
+  IpCountry: string | null;
+  IpCity: string | null;
+  IpRegion: string | null;
+  IpLatitude: number | null;
+  IpLongitude: number | null;
+  CardProduct: string | null;
+  Issuer: string | null;
+  IssuerBankCountry: string | null;
+  Description: string | null;
+  PaymentMethod: string | null;
+  Data: string | null;
+}
+
+export interface PayNotification {
+  TransactionId: number | null;
+  Amount: number | null;
+  Currency: number | null;
+  PaymentAmount: number | null;
+  PaymentCurrency: number | null;
+  DateTime: string | null;
+  CardId: string | null;
+  CardFirstSix: string | null;
+  CardLastFour: string | null;
+  CardType: string | null;
+  CardExpDate: string | null;
+  TestMode: boolean | null;
+  OperationType: number | null;
+  InvoiceId: string | null;
+  AccountId: string | null;
+  SubscriptionId: string | null;
+  TokenRecipient: string | null;
+  Name: string | null;
+  Email: string | null;
+  IpAddress: string | null;
+  IpCountry: string | null;
+  IpCity: string | null;
+  IpRegion: string | null;
+  IpLatitude: number | null;
+  IpLongitude: number | null;
+  CardProduct: string | null;
+  Issuer: string | null;
+  IssuerBankCountry: string | null;
+  Description: string | null;
+  PaymentMethod: string | null;
+  Data: string | null;
+  AuthCode: string | null;
+  GatewayName: string | null;
+  Token: string | null;
+  TotalFee: number | null;
+  CustomFields: unknown;
+  VatAboveTotalFee: number | null;
+  ProcessorAndPartnerFee: number | null;
+  VatWithinProcessorFee: number | null;
+  Rrn: string | null;
+}
+
+export interface FailNotification {
+  TransactionId: number | null;
+  Amount: number | null;
+  Currency: number | null;
+  PaymentAmount: number | null;
+  PaymentCurrency: number | null;
+  DateTime: string | null;
+  CardId: string | null;
+  CardFirstSix: string | null;
+  CardLastFour: string | null;
+  CardType: string | null;
+  CardExpDate: string | null;
+  TestMode: boolean | null;
+  OperationType: number | null;
+  InvoiceId: string | null;
+  AccountId: string | null;
+  SubscriptionId: string | null;
+  TokenRecipient: string | null;
+  Name: string | null;
+  Email: string | null;
+  IpAddress: string | null;
+  IpCountry: string | null;
+  IpCity: string | null;
+  IpRegion: string | null;
+  IpLatitude: number | null;
+  IpLongitude: number | null;
+  CardProduct: string | null;
+  Issuer: string | null;
+  IssuerBankCountry: string | null;
+  Description: string | null;
+  PaymentMethod: string | null;
+  Data: string | null;
+  CustomFields: unknown;
+  Reason: string | null;
+  ReasonCode: number | null;
+  Rrn: string | null;
+}
+
+export interface RefundNotification {
+  TransactionId: number | null;
+  PaymentTransactionId: number | null;
+  Amount: number | null;
+  DateTime: string | null;
+  OperationType: number | null;
+  InvoiceId: string | null;
+  AccountId: string | null;
+  Email: string | null;
+  Data: string | null;
+  Rrn: string | null;
+  CustomFields: unknown;
+}
+
+export interface CancelNotification {
+  TransactionId: number | null;
+  Amount: number | null;
+  DateTime: string | null;
+  InvoiceId: string | null;
+  AccountId: string | null;
+  Email: string | null;
+  Data: string | null;
+  Rrn: string | null;
+}
+
+/** Link result for QR/payment link endpoints */
+export interface LinkResult {
+  Success: boolean;
+  Message: string | null;
+  Model?: {
+    PaymentLink: string;
+  } | null;
+  ErrorCode?: number | null;
+}
+
+/** QR code result */
+export interface QrResult {
+  Success: boolean;
+  Message: string | null;
+  Model?: {
+    QrData: string;
+  } | null;
+  ErrorCode?: number | null;
+}
+
+/** List result */
+export interface ListResult<T> {
+  Success: boolean;
+  Message: string | null;
+  Model?: T;
+  ErrorCode?: number | null;
+}
+
+/** Result type for the /test endpoint */
+export interface TestResult {
+  Success: boolean;
+  Message: string | null;
+  Model?: TestModel;
+  ErrorCode?: number | null;
 }

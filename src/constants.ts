@@ -27,7 +27,7 @@ export const EscrowType = {
 } as const;
 
 /** Payment methods that can be restricted */
-export { PaymentMethod } from './payment-method';
+export { PaymentMethods, type PaymentMethod } from './payment-method';
 
 /** Email behavior in widget */
 export const EmailBehavior = {

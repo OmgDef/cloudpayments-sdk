@@ -18,117 +18,87 @@ import type {
   CheckRequest,
   PaymentResult,
 } from '../types';
-import type { CloudPaymentsClient } from '../client';
+import type { CloudPaymentsClient, RequestOptions } from '../client';
 
 export class PaymentService {
-  constructor(private client: CloudPaymentsClient) {}
+  constructor(private readonly client: CloudPaymentsClient) {}
 
   /** POST /payments/cards/charge */
-  async chargeCard(data: ChargeRequest): Promise<PaymentModel> {
-    return this.client.post<PaymentModel>(
-      '/payments/cards/charge',
-      data as unknown as Record<string, unknown>,
-    );
+  async chargeCard(data: ChargeRequest, options?: RequestOptions): Promise<PaymentModel> {
+    return this.client.post<PaymentModel>('/payments/cards/charge', data, options);
   }
 
   /** POST /payments/cards/auth */
-  async cardAuth(data: AuthRequest): Promise<PaymentModel> {
-    return this.client.post<PaymentModel>(
-      '/payments/cards/auth',
-      data as unknown as Record<string, unknown>,
-    );
+  async cardAuth(data: AuthRequest, options?: RequestOptions): Promise<PaymentModel> {
+    return this.client.post<PaymentModel>('/payments/cards/auth', data, options);
   }
 
   /** POST /payments/cards/post3ds */
-  async post3ds(data: Post3dsRequest): Promise<PaymentModel> {
-    return this.client.post<PaymentModel>(
-      '/payments/cards/post3ds',
-      data as unknown as Record<string, unknown>,
-    );
+  async post3ds(data: Post3dsRequest, options?: RequestOptions): Promise<PaymentModel> {
+    return this.client.post<PaymentModel>('/payments/cards/post3ds', data, options);
   }
 
   /** POST /payments/tokens/charge */
-  async chargeToken(data: ChargeTokenRequest): Promise<PaymentModel> {
-    return this.client.post<PaymentModel>(
-      '/payments/tokens/charge',
-      data as unknown as Record<string, unknown>,
-    );
+  async chargeToken(data: ChargeTokenRequest, options?: RequestOptions): Promise<PaymentModel> {
+    return this.client.post<PaymentModel>('/payments/tokens/charge', data, options);
   }
 
   /** POST /payments/tokens/auth */
-  async authToken(data: AuthTokenRequest): Promise<PaymentModel> {
-    return this.client.post<PaymentModel>(
-      '/payments/tokens/auth',
-      data as unknown as Record<string, unknown>,
-    );
+  async authToken(data: AuthTokenRequest, options?: RequestOptions): Promise<PaymentModel> {
+    return this.client.post<PaymentModel>('/payments/tokens/auth', data, options);
   }
 
   /** POST /payments/confirm */
-  async confirm(data: ConfirmRequest): Promise<PaymentModel> {
-    return this.client.post<PaymentModel>(
-      '/payments/confirm',
-      data as unknown as Record<string, unknown>,
-    );
+  async confirm(data: ConfirmRequest, options?: RequestOptions): Promise<PaymentModel> {
+    return this.client.post<PaymentModel>('/payments/confirm', data, options);
   }
 
   /** POST /payments/void */
-  async voidAuth(data: VoidAuthRequest): Promise<PaymentModel> {
-    return this.client.post<PaymentModel>(
-      '/payments/void',
-      data as unknown as Record<string, unknown>,
-    );
+  async voidAuth(data: VoidAuthRequest, options?: RequestOptions): Promise<PaymentModel> {
+    return this.client.post<PaymentModel>('/payments/void', data, options);
   }
 
   /** POST /payments/refund */
-  async refund(data: RefundRequest): Promise<PaymentResult<RefundModel>> {
-    return this.client.post<PaymentResult<RefundModel>>(
-      '/payments/refund',
-      data as unknown as Record<string, unknown>,
-    );
+  async refund(data: RefundRequest, options?: RequestOptions): Promise<PaymentResult<RefundModel>> {
+    return this.client.post<PaymentResult<RefundModel>>('/payments/refund', data, options);
   }
 
-  /** POST /Payments/get */
-  async getTransaction(data: GetTransactionRequest): Promise<PaymentModel> {
-    return this.client.post<PaymentModel>(
-      '/payments/get',
-      data as unknown as Record<string, unknown>,
-    );
+  /** POST /payments/get */
+  async getTransaction(
+    data: GetTransactionRequest,
+    options?: RequestOptions,
+  ): Promise<PaymentModel> {
+    return this.client.post<PaymentModel>('/payments/get', data, options);
   }
 
-  /** POST /Payments/find */
-  async findPayment(data: FindPaymentRequest): Promise<PaymentModel> {
-    return this.client.post<PaymentModel>(
-      '/payments/find',
-      data as unknown as Record<string, unknown>,
-    );
+  /** POST /payments/find */
+  async findPayment(data: FindPaymentRequest, options?: RequestOptions): Promise<PaymentModel> {
+    return this.client.post<PaymentModel>('/payments/find', data, options);
   }
 
   /** POST /payments/list */
-  async listTransactions(data: ListTransactionsRequest): Promise<PaymentModel[]> {
-    return this.client.post<PaymentModel[]>(
-      '/payments/list',
-      data as unknown as Record<string, unknown>,
-    );
+  async listTransactions(
+    data: ListTransactionsRequest,
+    options?: RequestOptions,
+  ): Promise<PaymentModel[]> {
+    return this.client.post<PaymentModel[]>('/payments/list', data, options);
   }
 
   /** POST /v2/payments/list */
-  async listTransactionsV2(data: ListTransactionsV2Request): Promise<PaymentModel[]> {
-    return this.client.post<PaymentModel[]>(
-      '/v2/payments/list',
-      data as unknown as Record<string, unknown>,
-    );
+  async listTransactionsV2(
+    data: ListTransactionsV2Request,
+    options?: RequestOptions,
+  ): Promise<PaymentModel[]> {
+    return this.client.post<PaymentModel[]>('/v2/payments/list', data, options);
   }
 
   /** POST /payments/getpaymentid */
-  async getPaymentId(data: GetPaymentIdRequest): Promise<PaymentIdModel> {
-    return this.client.post<PaymentIdModel>(
-      '/payments/getpaymentid',
-      data as unknown as Record<string, unknown>,
-    );
+  async getPaymentId(data: GetPaymentIdRequest, options?: RequestOptions): Promise<PaymentIdModel> {
+    return this.client.post<PaymentIdModel>('/payments/getpaymentid', data, options);
   }
 
   /** POST /payments/check */
-  async check(data: CheckRequest): Promise<unknown> {
-    return this.client.post<unknown>('/payments/check', data as unknown as Record<string, unknown>);
+  async check(data: CheckRequest, options?: RequestOptions): Promise<unknown> {
+    return this.client.post<unknown>('/payments/check', data, options);
   }
 }

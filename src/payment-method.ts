@@ -1,5 +1,5 @@
 /** Payment methods that can be restricted */
-export const PaymentMethod = {
+export const PaymentMethods = {
   Card: 'Card',
   TinkoffPay: 'TinkoffPay',
   Sbp: 'Sbp',
@@ -10,4 +10,7 @@ export const PaymentMethod = {
   TcsInstallment: 'TcsInstallment',
 } as const;
 
-export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod];
+export type PaymentMethod = (typeof PaymentMethods)[keyof typeof PaymentMethods];
+
+/** @deprecated Use PaymentMethods instead */
+export const PaymentMethodsDeprecated = PaymentMethods;

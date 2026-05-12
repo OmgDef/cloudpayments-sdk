@@ -116,11 +116,13 @@ High-level services for modern, one-click mobile payment methods.
 | `getLink()` | `api.sbp`     | `/payments/qr/sbp/link`         | SBP Payment Link     |
 | `getQR()`   | `api.sbp`     | `/payments/qr/sbp/image`        | SBP QR Code          |
 | `getLink()` | `api.sberpay` | `/payments/qr/sberpay/link`     | SberPay Link         |
+| `getQR()`   | `api.sberpay` | `/payments/qr/sberpay/image`    | SberPay QR Code      |
 | `pay()`     | `api.dolyami` | `/payments/altpay/pay`          | Dolyami Installments |
 
 ### 🛠️ Utilities & Admin
 
-- **`api.notifications`**: Manage webhook settings (`view()`, `update()`).
+- **`api.test()`**: Check API connectivity and server time.
+- **`api.notifications`**: Manage webhook settings (`get()`, `update()`).
 - **`api.chargebacks`**: List chargeback history (`list()`).
 - **`api.escrow`**: Safe deal information retrieval (`getInfo()`).
 
