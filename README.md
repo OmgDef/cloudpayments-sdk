@@ -39,6 +39,7 @@ const api = new CloudPayments({
   apiKey: 'your_api_secret_key',
   baseUrl: 'https://api.cloudpayments.ru', // Optional: default is https://api.cloudpayments.ru
   timeout: 30000, // Optional: ms (default 30000)
+  logger: new ConsoleLogger(), // Optional: see Logging section below
 });
 ```
 
@@ -62,8 +63,60 @@ async function processPayment() {
 }
 ```
 
+
 ---
 
+## Logging
+
+Enable request/response logging with the built-in `ConsoleLogger`. Pass an optional `logger` in `ClientConfig`.
+
+```typescript
+import { CloudPayments, ConsoleLogger } from 'cloudpayments-sdk';
+
+const logger = new ConsoleLogger('MyApp'); // prefix appears in log lines
+
+const api = new CloudPayments({
+  publicId: 'your_public_terminal_id',
+  apiKey: 'your_api_secret_key',
+  logger,
+});
+```
+
+### ConsoleLogger Output
+
+`ConsoleLogger` prints to stderr with three lifecycle events:
+
+| Event           | When                                          | Example Output                                                        |
+| :-------------- | :-------------------------------------------- | :-------------------------------------------------------------------- |
+| **request**     | Before sending the HTTP call                  | `[MyApp] POST https://api.cloudpayments.ru/payments/cards/charge`     |
+| **response**    | After a successful response                   | `[MyApp] POST https://api.cloudpayments.ru/payments/cards/charge 200 (42ms)` |
+| **error**       | On network or client-side errors              | `[MyApp] POST https://api.cloudpayments.ru/payments/cards/charge ERROR: timeout` |
+
+### Custom Logger
+
+Implement the `Logger` interface for custom destinations (files, log aggregation services, etc.):
+
+```typescript
+import { CloudPayments, Logger } from 'cloudpayments-sdk';
+
+class MyLogger implements Logger {
+  request(method: string, url: string, _headers: Record<string, unknown>, body?: string) {
+    console.log('>>>', method, url, body);
+  }
+  response(method: string, url: string, status: number, ms: number) {
+    console.log('<<<', method, url, status, ms + 'ms');
+  }
+  error(method: string, url: string, message: string) {
+    console.error('!!', method, url, message);
+  }
+}
+
+const api = new CloudPayments({
+  publicId: '...',
+  apiKey: '...',
+  logger: new MyLogger(),
+});
+```
 ## API Reference
 
 ### 💳 Payments Service (`api.payments`)

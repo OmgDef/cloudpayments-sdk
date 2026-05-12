@@ -1,6 +1,13 @@
 import type * as constants from './constants';
 import { PaymentMethod } from './payment-method';
 
+/** Request logging interface */
+export interface Logger {
+  request(method: string, url: string, headers: Record<string, string>, body?: string): void;
+  response(method: string, url: string, status: number, duration: number): void;
+  error(method: string, url: string, error: string): void;
+}
+
 /** Configuration for client */
 export interface ClientConfig {
   publicId: string;
@@ -8,6 +15,7 @@ export interface ClientConfig {
   baseUrl?: string;
   terminalKey?: string;
   timeout?: number;
+  logger?: Logger;
 }
 
 /** Base API response wrapper */

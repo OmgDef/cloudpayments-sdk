@@ -1,4 +1,4 @@
-import type { ClientConfig } from './types';
+import type { ClientConfig, Logger } from './types';
 
 /** Serialize a value to a JSON-safe request body, stripping undefined fields */
 export function serializeBody(obj: unknown): Record<string, unknown> {
@@ -27,6 +27,7 @@ export class CloudPaymentsClient {
   public baseUrl: string;
   readonly terminalKey?: string;
   readonly timeout: number;
+  readonly logger?: Logger;
 
   #authToken: string;
 
@@ -43,6 +44,7 @@ export class CloudPaymentsClient {
     this.terminalKey = config.terminalKey;
     this.timeout = config.timeout ?? 30000;
     this.baseUrl = config.baseUrl ?? 'https://api.cloudpayments.ru';
+    this.logger = config.logger;
     this.#authToken = Buffer.from(`${config.publicId}:${config.apiKey}`).toString('base64');
   }
 
@@ -96,8 +98,11 @@ export class CloudPaymentsClient {
     headers: Record<string, string>,
     options?: RequestOptions,
   ): Promise<TResponse> {
+    this.logger?.request(method, url, headers, body);
+
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), options?.timeout ?? this.timeout);
+    const start = performance.now();
 
     try {
       const response = await fetch(url, {
@@ -107,9 +112,14 @@ export class CloudPaymentsClient {
         signal: controller.signal,
       });
       clearTimeout(timeoutId);
+      const duration = performance.now() - start;
+      this.logger?.response(method, url, response.status, duration);
       return await this.parseResponse<TResponse>(response);
     } catch (error: unknown) {
       clearTimeout(timeoutId);
+      const duration = performance.now() - start;
+      const errMsg = error instanceof Error ? error.message : String(error);
+      this.logger?.error(method, url, errMsg);
       throw error;
     }
   }

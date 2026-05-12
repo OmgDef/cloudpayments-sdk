@@ -13,4 +13,5 @@ export { DolyamiService } from './services/dolyami';
 export { ChargebacksService } from './services/chargebacks';
 export { EscrowService } from './services/escrow';
 export { CloudPayments } from './sdk';
-export type { ClientConfig } from './types';
+export { ConsoleLogger } from './logger/console';
+export type { ClientConfig, Logger } from './types';
