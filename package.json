@@ -20,7 +20,7 @@
     "test:watch": "vitest",
     "lint": "prettier --check .",
     "lint:fix": "prettier --write .",
-    "typecheck": "tsserver --project tsconfig.json"
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@types/node": "^20.11.0",
