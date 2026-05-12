@@ -5,7 +5,10 @@ export class ChargebacksService {
   constructor(private client: CloudPaymentsClient) {}
 
   /** POST /chargebacks/list */
-  async list(data: ChargebacksRequest): Promise<ListResult<Chargeback[]>> {
-    return this.client.post<Chargeback[]>('/chargebacks/list', data);
+  async list(data: ChargebacksRequest): Promise<Chargeback[]> {
+    return this.client.post<Chargeback[]>(
+      '/chargebacks/list',
+      data as unknown as Record<string, unknown>,
+    );
   }
 }

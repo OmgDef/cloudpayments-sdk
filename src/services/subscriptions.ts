@@ -4,8 +4,6 @@ import type {
   SearchSubscriptionsRequest,
   UpdateSubscriptionRequest,
   SubscriptionModel,
-  PaymentResult,
-  ListResult,
 } from '../types';
 import type { CloudPaymentsClient } from '../client';
 
@@ -13,27 +11,42 @@ export class SubscriptionsService {
   constructor(private client: CloudPaymentsClient) {}
 
   /** POST /subscriptions/create */
-  async create(data: CreateRecurrentRequest): Promise<PaymentResult<SubscriptionModel>> {
-    return this.client.post<SubscriptionModel>('/subscriptions/create', data);
+  async create(data: CreateRecurrentRequest): Promise<SubscriptionModel> {
+    return this.client.post<SubscriptionModel>(
+      '/subscriptions/create',
+      data as unknown as Record<string, unknown>,
+    );
   }
 
   /** POST /subscriptions/get */
-  async get(data: GetSubscriptionRequest): Promise<PaymentResult<SubscriptionModel>> {
-    return this.client.post<SubscriptionModel>('/subscriptions/get', data);
+  async get(data: GetSubscriptionRequest): Promise<SubscriptionModel> {
+    return this.client.post<SubscriptionModel>(
+      '/subscriptions/get',
+      data as unknown as Record<string, unknown>,
+    );
   }
 
   /** POST /subscriptions/find */
-  async search(data: SearchSubscriptionsRequest): Promise<ListResult<SubscriptionModel[]>> {
-    return this.client.post<SubscriptionModel[]>('/subscriptions/find', data);
+  async search(data: SearchSubscriptionsRequest): Promise<SubscriptionModel[]> {
+    return this.client.post<SubscriptionModel[]>(
+      '/subscriptions/find',
+      data as unknown as Record<string, unknown>,
+    );
   }
 
   /** POST /subscriptions/update */
-  async update(data: UpdateSubscriptionRequest): Promise<PaymentResult<SubscriptionModel>> {
-    return this.client.post<SubscriptionModel>('/subscriptions/update', data);
+  async update(data: UpdateSubscriptionRequest): Promise<SubscriptionModel> {
+    return this.client.post<SubscriptionModel>(
+      '/subscriptions/update',
+      data as unknown as Record<string, unknown>,
+    );
   }
 
   /** POST /subscriptions/cancel */
-  async cancel(data: { SubscriptionId: string }): Promise<PaymentResult<null | string>> {
-    return this.client.post<null | string>('/subscriptions/cancel', data);
+  async cancel(data: { SubscriptionId: string }): Promise<string | null> {
+    return this.client.post<string | null>(
+      '/subscriptions/cancel',
+      data as unknown as Record<string, unknown>,
+    );
   }
 }

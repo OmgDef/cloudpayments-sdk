@@ -2,6 +2,16 @@ export interface RequestOptions {
   idempotencyKey?: string;
 }
 
+export class CloudPaymentsError extends Error {
+  constructor(
+    readonly message: string,
+    readonly code: number | null = null,
+  ) {
+    super(message);
+    this.name = 'CloudPaymentsError';
+  }
+}
+
 export class CloudPaymentsClient {
   readonly publicId: string;
   readonly apiKey: string;
@@ -11,12 +21,18 @@ export class CloudPaymentsClient {
 
   private _authToken: string;
 
-  constructor(config: any) {
+  constructor(config: {
+    publicId: string;
+    apiKey: string;
+    baseUrl?: string;
+    terminalKey?: string;
+    timeout?: number;
+  }) {
     if (!config.publicId) {
-      throw new Error('publicId is required');
+      throw new CloudPaymentsError('publicId is required', -1);
     }
     if (!config.apiKey) {
-      throw new Error('apiKey is required');
+      throw new CloudPaymentsError('apiKey is required', -1);
     }
 
     this.publicId = config.publicId;
@@ -31,7 +47,7 @@ export class CloudPaymentsClient {
     return `Basic ${this._authToken}`;
   }
 
-  async post<T>(endpoint: string, data: Record<string, unknown> = {}): Promise<T> {
+  async post<T>(endpoint: string, data: Record<string, unknown>): Promise<T> {
     const url = `${this.baseUrl}${endpoint}`;
     const body = JSON.stringify(data);
     const headers: Record<string, string> = {
@@ -52,22 +68,25 @@ export class CloudPaymentsClient {
       clearTimeout(timeoutId);
 
       if (!response.ok) {
-        const json = await response.json().catch(() => null);
-        throw new Error(json?.Message ?? `HTTP ${response.status}`);
+        const json = (await response.json().catch((): null => null)) ?? null;
+        throw new CloudPaymentsError(
+          json?.Message ?? `HTTP ${response.status}`,
+          json?.ErrorCode ?? null,
+        );
       }
 
       const json = await response.json();
       if (!json.Success) {
-        throw new Error(json.Message ?? 'Request failed');
+        throw new CloudPaymentsError(json.Message ?? 'Request failed', json.ErrorCode ?? null);
       }
       return json.Model ?? json;
-    } catch (error: any) {
+    } catch (error: unknown) {
       clearTimeout(timeoutId);
       throw error;
     }
   }
 
-  async get<T>(endpoint: string, params: Record<string, string> = {}): Promise<T> {
+  async get<T>(endpoint: string, params: Record<string, string>): Promise<T> {
     const query = new URLSearchParams(params).toString();
     const url = `${this.baseUrl}${endpoint}${query ? `?${query}` : ''}`;
     const headers: Record<string, string> = {
@@ -81,13 +100,16 @@ export class CloudPaymentsClient {
     });
 
     if (!response.ok) {
-      const json = await response.json().catch(() => null);
-      throw new Error(json?.Message ?? `HTTP ${response.status}`);
+      const json = (await response.json().catch((): null => null)) ?? null;
+      throw new CloudPaymentsError(
+        json?.Message ?? `HTTP ${response.status}`,
+        json?.ErrorCode ?? null,
+      );
     }
 
     const json = await response.json();
     if (!json.Success) {
-      throw new Error(json.Message ?? 'Request failed');
+      throw new CloudPaymentsError(json.Message ?? 'Request failed', json.ErrorCode ?? null);
     }
     return json.Model ?? json;
   }

@@ -27,16 +27,7 @@ export const EscrowType = {
 } as const;
 
 /** Payment methods that can be restricted */
-export const PaymentMethod = {
-  Card: 'Card',
-  TinkoffPay: 'TinkoffPay',
-  Sbp: 'Sbp',
-  MirPay: 'MirPay',
-  Dolyame: 'Dolyame',
-  SberPay: 'SberPay',
-  ForeignCard: 'ForeignCard',
-  TcsInstallment: 'TcsInstallment',
-} as const;
+export { PaymentMethod } from './payment-method';
 
 /** Email behavior in widget */
 export const EmailBehavior = {

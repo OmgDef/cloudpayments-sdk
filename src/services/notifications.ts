@@ -1,6 +1,5 @@
-import type { NotificationSettings, UpdateNotificationRequest, PaymentResult } from '../types';
+import type { NotificationSettings, UpdateNotificationRequest } from '../types';
 import type { CloudPaymentsClient } from '../client';
-import { HttpMethod } from '../constants';
 
 export class NotificationsService {
   constructor(private client: CloudPaymentsClient) {}
@@ -9,11 +8,17 @@ export class NotificationsService {
     return '/site/notifications';
   }
 
-  async get(type: string): Promise<PaymentResult<NotificationSettings>> {
-    return this.client.post<NotificationSettings>(`${this.endpoint}/${type}/get`, {});
+  async get(type: string): Promise<NotificationSettings> {
+    return this.client.post<NotificationSettings>(
+      `${this.endpoint}/${type}/get`,
+      {} as unknown as Record<string, unknown>,
+    );
   }
 
-  async update(type: string, data: UpdateNotificationRequest): Promise<PaymentResult<null>> {
-    return this.client.post<null>(`${this.endpoint}/${type}/update`, data);
+  async update(type: string, data: UpdateNotificationRequest): Promise<null> {
+    return this.client.post<null>(
+      `${this.endpoint}/${type}/update`,
+      data as unknown as Record<string, unknown>,
+    );
   }
 }

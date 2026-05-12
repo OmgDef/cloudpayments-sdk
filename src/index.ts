@@ -1,6 +1,7 @@
 export * from './constants';
 export * from './types';
-export { CloudPaymentsClient, CloudPaymentsError, RequestOptions } from './client';
+export { CloudPaymentsClient, CloudPaymentsError } from './client';
+export type { RequestOptions } from './client';
 export { PaymentService } from './services/payment';
 export { SubscriptionsService } from './services/subscriptions';
 export { OrdersService } from './services/orders';
@@ -11,5 +12,5 @@ export { SberPayService } from './services/sberpay';
 export { DolyamiService } from './services/dolyami';
 export { ChargebacksService } from './services/chargebacks';
 export { EscrowService } from './services/escrow';
-export { CloudPayments } from './sd';
+export { CloudPayments } from './sdk';
 export type { ClientConfig } from './types';

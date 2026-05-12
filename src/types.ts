@@ -1,4 +1,5 @@
 import type * as constants from './constants';
+import { PaymentMethod } from './payment-method';
 
 /** Configuration for client */
 export interface ClientConfig {
@@ -769,7 +770,6 @@ export interface FailNotification {
   Description: string;
   PaymentMethod: string;
   Data: string;
-  PaymentMethod: string;
   CustomFields: unknown;
   Reason: string;
   ReasonCode: number;

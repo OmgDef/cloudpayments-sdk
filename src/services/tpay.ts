@@ -5,7 +5,10 @@ export class TPayService {
   constructor(private client: CloudPaymentsClient) {}
 
   /** POST /payments/qr/tinkoffpay/link */
-  async getLink(data: TPayLinkRequest): Promise<LinkResult> {
-    return this.client.post<{ PaymentLink: string }>('/payments/qr/tinkoffpay/link', data);
+  async getLink(data: TPayLinkRequest): Promise<{ PaymentLink: string }> {
+    return this.client.post<{ PaymentLink: string }>(
+      '/payments/qr/tinkoffpay/link',
+      data as unknown as Record<string, unknown>,
+    );
   }
 }
